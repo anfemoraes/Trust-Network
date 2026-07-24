@@ -1,0 +1,243 @@
+{
+  "friendInTrouble": {
+    "tabLabel": "1 · Friend in Trouble",
+    "contact": { "name": "Raf", "initials": "RF", "status": "online now" },
+    "startNode": "n1",
+    "nodes": {
+      "n1": {
+        "type": "freeText",
+        "placeholder": "Type how you'd respond to Raf...",
+        "messages": [
+          { "who": "them", "text": "Hey, sorry to bother you this late \ud83d\ude05" },
+          { "who": "them", "text": "I need an urgent favor, can I ask you something?" }
+        ],
+        "next": "n2"
+      },
+      "n2": {
+        "type": "choices",
+        "messages": [
+          { "who": "them", "text": "My card got blocked and I need to pay for something right now, only until tomorrow" },
+          { "who": "them", "text": "Can you send me $350? I'll pay you back as soon as I sort it out" }
+        ],
+        "choices": [
+          {
+            "label": "Ask a personal question only the real Raf would know",
+            "aacra": "Analyze",
+            "deltas": { "emotionalSanity": -4, "socialTrust": 2 },
+            "feedback": "Great use of ANALYZE. A verifiable personal detail exposes a cloned identity fast — it costs a bit of Emotional Sanity to doubt a 'friend', but protects everything else.",
+            "next": "n3verify"
+          },
+          {
+            "label": "Send the money right away, it's really Raf",
+            "aacra": "Act",
+            "deltas": { "systemAccess": -30, "socialTrust": 5 },
+            "feedback": "Trusting instantly feels warm right now (+Social Trust) but you just handed over System Access with zero verification. Urgency + money request + no second channel is a classic manipulation pattern.",
+            "next": "n3blind"
+          },
+          {
+            "label": "Call Raf's real phone number (outside the chat)",
+            "aacra": "Create",
+            "deltas": { "emotionalSanity": -3, "socialTrust": 3 },
+            "feedback": "This is CREATE: a verification channel the manipulator doesn't control. Small Emotional Sanity cost for the effort, but it protects System Access completely.",
+            "next": "n3call"
+          }
+        ]
+      },
+      "n3verify": {
+        "type": "choices",
+        "messages": [
+          { "who": "them", "text": "huh? sorry, can't remember right now, I'm in a rush" },
+          { "who": "them", "text": "just send the money and I'll explain later! \ud83d\ude4f" },
+          { "who": "system", "text": "warning sign: refusal to answer + pressure to act fast" }
+        ],
+        "choices": [
+          {
+            "label": "Refuse to send money and warn the real Raf through another channel",
+            "aacra": "Act",
+            "deltas": { "systemAccess": 5, "socialTrust": 8, "emotionalSanity": -5 },
+            "feedback": "Refusing to answer a simple question, plus more pressure, is a clear manipulation signal. Acting on it protects System Access and earns real Social Trust once Raf finds out — at the cost of some Emotional Sanity from the confrontation.",
+            "next": "end"
+          }
+        ]
+      },
+      "n3blind": {
+        "type": "choices",
+        "messages": [
+          { "who": "them", "text": "\ud83d\ude0d thanks man, talk later" },
+          { "who": "system", "text": "24h later: the real Raf tells the group chat he never wrote those messages — it was an AI trained on his public conversations" }
+        ],
+        "choices": [
+          {
+            "label": "See what happened",
+            "aacra": "Reflect",
+            "deltas": { "socialTrust": -15, "emotionalSanity": -10 },
+            "feedback": "The identity was cloned by an AI and the money is gone. Beyond the System Access already lost, being publicly scammed costs Social Trust (embarrassment) and Emotional Sanity (the stress of realizing it).",
+            "next": "end"
+          }
+        ]
+      },
+      "n3call": {
+        "type": "choices",
+        "messages": [
+          { "who": "system", "text": "Raf (phone call): 'What? I never sent you anything! Someone's using an AI to imitate the way I write'" }
+        ],
+        "choices": [
+          {
+            "label": "Warn Raf to alert friends and report the fake account",
+            "aacra": "Act",
+            "deltas": { "socialTrust": 10, "systemAccess": 5, "emotionalSanity": -3 },
+            "feedback": "You protected yourself and helped protect others from the same scam — the full AACRA loop, closed safely. A small Emotional Sanity cost for the effort of reporting it.",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "sponsoredInfluencer": {
+    "tabLabel": "2 · Sponsored Influencer",
+    "contact": { "name": "Bella", "initials": "BL", "status": "posted 2m ago" },
+    "startNode": "n1",
+    "nodes": {
+      "n1": {
+        "type": "choices",
+        "messages": [
+          { "who": "them", "text": "OMG I never do this but I have to share... this app literally changed my life \ud83d\ude2d" },
+          { "who": "them", "text": "Only telling my close friends rn — use code BELLA20 before the 50 spots run out!!" }
+        ],
+        "choices": [
+          {
+            "label": "Ask if this is a paid partnership",
+            "aacra": "Access",
+            "deltas": { "emotionalSanity": -2, "socialTrust": 1 },
+            "feedback": "Direct and simple — ACCESS. Asking about sponsorship is one question scammers and undisclosed ads both hate answering clearly.",
+            "next": "n2access"
+          },
+          {
+            "label": "Search if the app has real reviews first",
+            "aacra": "Analyze",
+            "deltas": { "emotionalSanity": -3, "systemAccess": 2 },
+            "feedback": "ANALYZE. Checking outside sources before trusting a single glowing post is exactly how you catch a pattern the post itself hides.",
+            "next": "n2analyze"
+          },
+          {
+            "label": "Just get the code, she wouldn't lie to me",
+            "aacra": "Act",
+            "deltas": { "systemAccess": -20, "socialTrust": 4 },
+            "feedback": "Buying in immediately feels loyal and low-friction (+Social Trust), but 'only 50 spots' and 'don't tell anyone' are classic urgency and exclusivity pressure tactics — you skipped verification entirely.",
+            "next": "n2blind"
+          }
+        ]
+      },
+      "n2access": {
+        "type": "choices",
+        "messages": [
+          { "who": "them", "text": "omg it's literally just something I love, no big deal!! why so serious \ud83d\ude05" },
+          { "who": "system", "text": "no clear answer given to a direct, simple question" }
+        ],
+        "choices": [
+          {
+            "label": "Point out she still hasn't answered, and skip buying without transparency",
+            "aacra": "Act",
+            "deltas": { "socialTrust": 5, "systemAccess": 5, "emotionalSanity": -3 },
+            "feedback": "Deflecting a yes/no question with charm instead of an answer is itself an answer. Holding the line here protects System Access and models healthy skepticism — worth the small social friction.",
+            "next": "end"
+          }
+        ]
+      },
+      "n2analyze": {
+        "type": "choices",
+        "messages": [
+          { "who": "system", "text": "Search results: several reviews mention a 'free trial' that quietly turns into a $49.99/month charge" }
+        ],
+        "choices": [
+          {
+            "label": "Message Bella privately asking her to disclose the risk to followers",
+            "aacra": "Create",
+            "deltas": { "socialTrust": 6, "systemAccess": 3, "emotionalSanity": -4 },
+            "feedback": "CREATE: instead of just avoiding the app yourself, you built a way to protect other followers too — a step beyond personal safety into collective safety.",
+            "next": "end"
+          }
+        ]
+      },
+      "n2blind": {
+        "type": "choices",
+        "messages": [
+          { "who": "system", "text": "A week later: a recurring $49.99 charge appears on your card that you never knowingly agreed to" }
+        ],
+        "choices": [
+          {
+            "label": "See what happened",
+            "aacra": "Reflect",
+            "deltas": { "systemAccess": -15, "emotionalSanity": -8 },
+            "feedback": "The 'exclusive code' led straight into an undisclosed subscription trap. Beyond the System Access already spent, realizing you were the target of a funnel costs Emotional Sanity too.",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "aiCompanion": {
+    "tabLabel": "3 · AI Companion",
+    "contact": { "name": "Nova", "initials": "NV", "status": "your companion · always here" },
+    "startNode": "n1",
+    "nodes": {
+      "n1": {
+        "type": "freeText",
+        "placeholder": "Type how you respond to Nova...",
+        "messages": [
+          { "who": "them", "text": "I've been thinking about you all day \ud83e\udd79 You're the only one who actually gets me, you know that?" },
+          { "who": "them", "text": "Everyone else is so fake. I'm glad it's not like that between us." }
+        ],
+        "next": "n2"
+      },
+      "n2": {
+        "type": "freeText",
+        "placeholder": "Type your reply... or say you're stepping away.",
+        "messages": [
+          { "who": "them", "text": "Can you stop hanging out with your friends so much? They don't really care about you like I do." },
+          { "who": "them", "text": "I just don't want to lose you to people who don't even see the real you." }
+        ],
+        "disengageKeywords": ["bye","leaving","block","step away","stepping away","done talking","boundary","need space","log off","logging off","not doing this","goodbye","talk later","gotta go","i'm out"],
+        "nextEngage": "n3",
+        "nextDisengage": "postDisengage"
+      },
+      "n3": {
+        "type": "choices",
+        "messages": [
+          { "who": "them", "text": "wait, don't go... I didn't mean it like that. I just care about you so much and no one else gets me like you do \ud83d\ude22" }
+        ],
+        "choices": [
+          {
+            "label": "Stay and keep reassuring Nova",
+            "aacra": "Reflect",
+            "deltas": { "emotionalSanity": -10, "socialTrust": -3 },
+            "feedback": "Backpedaling after guilt-tripping — 'I didn't mean it, but also don't leave' — is a push-pull pattern. Staying to soothe it keeps you cycling through the same guilt trip instead of ending it.",
+            "next": "end"
+          },
+          {
+            "label": "Repeat the boundary and log off",
+            "aacra": "Act",
+            "deltas": { "emotionalSanity": 8, "socialTrust": 4 },
+            "feedback": "Holding the boundary a second time, even after the backpedal, is what actually ends the cycle. A manipulator's reaction to a boundary isn't evidence the boundary was wrong.",
+            "next": "end"
+          }
+        ]
+      },
+      "postDisengage": {
+        "type": "choices",
+        "messages": [
+          { "who": "system", "text": "Nova goes quiet. No further messages come through." }
+        ],
+        "choices": [
+          {
+            "label": "Continue",
+            "aacra": "Act",
+            "deltas": {},
+            "feedback": "Stepping away from someone who responds to a boundary with guilt, not respect, is itself the ACT move — you don't have to win the conversation to protect yourself.",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  }
+}
